@@ -377,6 +377,20 @@ BOOK = f"""
 <p>Call <a href="tel:{PHONE_TEL}">{PHONE_SHOW}</a> or message on <a href="{WHATSAPP}">WhatsApp</a>. See <a href="hospitals.html">clinics and timings</a>.</p>
 """
 
+# Home page photos: shown when the files exist in the site folder
+LEAD_DOC = """<section class="lead-doc">
+  <img src="photo.jpg" alt="Dr Rejith R S, lead ENT surgeon, MIDAS ENT, Thrissur" width="96" height="115">
+  <p>Led by <strong>Dr Rejith R S</strong>, ENT surgeon since 2010, with a special interest in snoring and sleep apnoea, vertigo, ear surgery and children's airway surgery. <a href="midas-ent.html">About MIDAS ENT</a></p>
+</section>
+"""
+if (OUT / "team.jpg").exists():
+    HOME_TEAM = '<figure class="hh-photo"><img src="team.jpg" alt="The MIDAS ENT team, Thrissur" width="1200" height="800"><figcaption>The MIDAS ENT team, led by Dr Rejith R S. <a href="doctors.html">Our doctors</a></figcaption></figure>'
+    HOME_LEAD = ""
+else:
+    HOME_TEAM, HOME_LEAD = "", LEAD_DOC
+HOME_OT = ('<figure class="why-photo"><img src="ot-coblation.jpg" alt="Coblation surgery in the operating theatre at MIDAS Hospital, Thrissur" width="1200" height="800" loading="lazy"></figure>'
+           if (OUT / "ot-coblation.jpg").exists() else "")
+
 # ---------------------------------------------------------------- Home
 page(
     "index.html",
@@ -384,9 +398,12 @@ page(
     "MIDAS ENT, Thrissur, led by ENT surgeon Dr Rejith R S. Snoring and sleep apnoea, adenoids and tonsils, vertigo, ear surgery, sinus, voice and thyroid care, with day-care surgery.",
     f"""
 <section class="home-hero">
-  <h1>ENT care in Thrissur, for children and adults</h1>
-  <p class="lead">Most surgery is done as day care, so you go home the same day. MIDAS ENT treats what's diseased and protects what works.</p>
-  <p class="intro-actions"><a class="btn" href="#checks">Take a free 2-minute check</a> <a class="btn quiet" href="{WHATSAPP}">WhatsApp us</a></p>
+  <div class="hh-text">
+    <h1>ENT care in Thrissur, for children and adults</h1>
+    <p class="lead">Most surgery is done as day care, so you go home the same day. MIDAS ENT treats what's diseased and protects what works.</p>
+    <p class="intro-actions"><a class="btn" href="#checks">Take a free 2-minute check</a> <a class="btn quiet" href="{WHATSAPP}">WhatsApp us</a></p>
+  </div>
+  {HOME_TEAM}
 </section>
 
 <ul class="hero-cards">
@@ -408,63 +425,42 @@ page(
 </ul>
 
 <h2>Why patients choose MIDAS ENT</h2>
-<ul class="why">
-  <li><strong>Home the same day.</strong> Most operations are done as day-care surgery at <a href="midas.html">MIDAS Hospital, Ollur</a>.</li>
-  <li><strong>Surgery only when it's the better option for you.</strong> We try medicines and simple treatments first whenever they can work. When surgery is needed, we plan the operation that best suits your problem and your age.</li>
-  <li><strong>Advanced, tissue-friendly techniques.</strong> Endoscopic surgery, even for the ear and the salivary glands, and the latest-generation coblation system, which allows function-preserving adenoid and tonsil surgery. MIDAS Hospital was among the first in Thrissur to offer latest-generation coblation and sialendoscopy (2024), and balloon Eustachian tube and balloon sinus surgery (2025).</li>
-  <li><strong>One team, written protocols.</strong> Every MIDAS ENT doctor follows the same written protocols, so the standard of care is the same whoever you see. <a href="doctors.html">Meet our doctors</a>.</li>
-  <li><strong>Sleep apnoea surgery planned on evidence.</strong> Sleep endoscopy (DISE) shows exactly where your airway closes before any operation is planned.</li>
-  <li><strong>Your child's privacy.</strong> We never ask you to send your child's sleep video by WhatsApp. Show it to us in the clinic.</li>
-</ul>
-
-<section class="lead-doc">
-  <img src="photo.jpg" alt="Dr Rejith R S, lead ENT surgeon, MIDAS ENT, Thrissur" width="96" height="115">
-  <p>Led by <strong>Dr Rejith R S</strong>, ENT surgeon since 2010, with a special interest in snoring and sleep apnoea, vertigo, endoscopic ear surgery and children's airway surgery. <a href="midas-ent.html">About MIDAS ENT</a></p>
-</section>
-
+<div class="why-wrap">
+  <ul class="why">
+    <li><strong>Home the same day.</strong> Most operations are day-care surgery at <a href="midas.html">MIDAS Hospital, Ollur</a>.</li>
+    <li><strong>Surgery only when it's the better option.</strong> Medicines and simple treatments first, whenever they can work.</li>
+    <li><strong>Tissue-friendly techniques.</strong> Endoscopic surgery and latest-generation coblation, among the first in Thrissur.</li>
+    <li><strong>One team, written protocols.</strong> The same standard whoever you see. <a href="doctors.html">Meet our doctors</a>.</li>
+  </ul>
+  {HOME_OT}
+</div>
+{HOME_LEAD}
 <h2 id="checks">Free self-checks</h2>
-<p>Answer a few questions and see how soon you should be seen. Nothing you enter is stored, and you can send the result to us on WhatsApp to book.</p>
-<ul class="paths">
-  <li><a href="child-sleep-score.html"><strong>MERA Child Sleep Apnoea Check</strong><span>Snoring, mouth breathing, adenoids and tonsils, with a growth check</span></a></li>
-  <li><a href="sleep-score.html"><strong>MERA Sleep Apnoea Check</strong><span>For adults who snore or feel sleepy in the day</span></a></li>
-  <li><a href="mera-dizziness-check.html"><strong>MERA Dizziness Check</strong><span>Spinning, light-headedness or imbalance</span></a></li>
-  <li><a href="hearing-check.html"><strong>Hearing Check</strong><span>With a simple hum test for sudden hearing loss</span></a></li>
-  <li><a href="mera-nose-check.html"><strong>MERA Blocked Nose Check</strong><span>Blocked nose, sinus, allergy or loss of smell, with the MERA Nose Score</span></a></li>
-  <li><a href="mera-throat-check.html"><strong>MERA Throat &amp; Voice Check</strong><span>Throat irritation, voice change or repeated sore throats</span></a></li>
-</ul>
+<p>A few questions tell you how soon to be seen. Nothing you enter is stored.</p>
+<p class="chips">
+  <a href="child-sleep-score.html">Child sleep apnoea</a>
+  <a href="sleep-score.html">Adult sleep apnoea</a>
+  <a href="mera-dizziness-check.html">Dizziness</a>
+  <a href="hearing-check.html">Hearing</a>
+  <a href="mera-nose-check.html">Blocked nose</a>
+  <a href="mera-throat-check.html">Throat &amp; voice</a>
+</p>
 
-<h2>Other problems we treat</h2>
-<ul class="paths">
-  <li><a href="earsurgery.html"><strong>Ear discharge or hearing loss</strong><span>Hole in the eardrum, blocked ear, sudden deafness</span></a></li>
-  <li><a href="septum.html"><strong>Blocked nose or sinus trouble</strong><span>Deviated septum, turbinates, polyps, sinusitis</span></a></li>
-  <li><a href="allergy.html"><strong>Sneezing and nasal allergy</strong><span>Allergic rhinitis, runny nose, morning sneezing</span></a></li>
-  <li><a href="tonsil.html"><strong>Tonsils and adenoids</strong><span>Repeated throat infections, large tonsils</span></a></li>
-  <li><a href="voice.html"><strong>Voice change</strong><span>Hoarseness that doesn't settle</span></a></li>
-  <li><a href="thyroid.html"><strong>Thyroid and neck swellings</strong><span>Thyroid surgery, salivary glands</span></a></li>
-</ul>
-
-<h2>What to expect at your visit</h2>
-<ul>
-  <li>We listen and examine you, often with an endoscope, a thin camera, to see inside the nose, throat or ear.</li>
-  <li>Many problems are treated with medicines or a procedure in the clinic, such as wax removal or a <a href="vertigo.html">vertigo correction manoeuvre</a>.</li>
-  <li>If tests are needed, such as a hearing test, scan or sleep study, we explain why before arranging them.</li>
-  <li>When surgery is needed, most is done as <a href="daycare.html">day-care surgery</a>.</li>
-</ul>
-
-<h2>All our services</h2>
-<ul>
-  <li><a href="snoring.html">Snoring and sleep apnoea clinic</a>, for children and adults</li>
-  <li><a href="adenoids.html">Endoscopic coblation adenoidectomy</a> and <a href="tonsil.html">intracapsular tonsil surgery</a></li>
-  <li><a href="vertigo.html">Vertigo and balance clinic</a></li>
-  <li><a href="earsurgery.html">Endoscopic ear surgery</a>, including endoscopic interlay tympanoplasty</li>
-  <li><a href="balloon-et.html">Balloon Eustachian tube dilation</a> for blocked ears</li>
-  <li><a href="balloon-sinus.html">Balloon sinus surgery</a></li>
-  <li><a href="septum.html">Endoscopic nasal and septal surgery</a> and <a href="polyp.html">nasal polyps</a></li>
-  <li><a href="voice.html">Voice clinic (laryngology)</a></li>
-  <li><a href="thyroid.html">Thyroid surgery</a></li>
-  <li><a href="sial.html">Sialendoscopy for salivary gland problems</a></li>
+<h2>What we treat</h2>
+<ul class="cond-grid">
+  <li><a href="snoring.html">Snoring and sleep apnoea</a></li>
+  <li><a href="adenoids.html">Adenoids</a> and <a href="tonsil.html">tonsils</a></li>
+  <li><a href="vertigo.html">Vertigo and balance</a></li>
+  <li><a href="earsurgery.html">Ear discharge and ear surgery</a></li>
+  <li><a href="balloon-et.html">Blocked ear (balloon dilation)</a></li>
+  <li><a href="septum.html">Blocked nose and septum</a></li>
+  <li><a href="allergy.html">Sneezing and nasal allergy</a></li>
+  <li><a href="polyp.html">Sinus and nasal polyps</a></li>
+  <li><a href="voice.html">Voice change</a></li>
+  <li><a href="thyroid.html">Thyroid swellings</a></li>
+  <li><a href="sial.html">Salivary glands</a></li>
   <li><a href="skullbase.html">Skull base surgery</a></li>
-  <li><a href="migraine.html">Headache and migraine clinic</a></li>
+  <li><a href="migraine.html">Headache and migraine</a></li>
 </ul>
 {BOOK}
 """,
@@ -666,6 +662,14 @@ page(
 </table>
 </div>
 <p>More MIDAS ENT clinics are planned in Thrissur. New branches will be listed here when they open.</p>
+
+<h2>What to expect at your visit</h2>
+<ul>
+  <li>We listen and examine you, often with an endoscope, a thin camera, to see inside the nose, throat or ear.</li>
+  <li>Many problems are treated with medicines or a procedure in the clinic, such as wax removal or a <a href="vertigo.html">vertigo correction manoeuvre</a>.</li>
+  <li>If tests are needed, such as a hearing test, scan or sleep study, we explain why before arranging them.</li>
+  <li>When surgery is needed, most is done as <a href="daycare.html">day-care surgery</a>.</li>
+</ul>
 {BOOK}
 """,
 )

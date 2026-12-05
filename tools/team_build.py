@@ -18,28 +18,35 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # Protocols in reading order: (H1 title starts with, page slug, short title, group)
 PROTOCOLS = [
-    ("MIDAS ENT Otitis Externa", "otitis-externa", "Otitis externa", "Ear"),
-    ("Treatment Protocol for Otomycosis", "otomycosis", "Otomycosis", "Ear"),
-    ("Treatment Protocol for Acute Otitis Media", "aom", "Acute otitis media", "Ear"),
-    ("Midas Preserve™ Protocol for Chronic Otitis Media – Mucosal", "com-mucosal", "Chronic otitis media: mucosal", "Ear"),
-    ("Midas Preserve™ Protocol for Chronic Otitis Media – Squamous", "com-squamous", "Chronic otitis media: squamous", "Ear"),
-    ("Midas Preserve™ Protocol for Cerumen", "cerumen", "Cerumen and keratosis obturans", "Ear"),
-    ("Midas Preserve™ Protocol for Serous Otitis Media", "som", "Serous otitis media", "Ear"),
+    ("Otitis Externa Protocol", "otitis-externa", "Otitis externa", "Ear"),
+    ("Otomycosis Protocol", "otomycosis", "Otomycosis", "Ear"),
+    ("Acute Otitis Media (AOM) Protocol", "aom", "Acute otitis media", "Ear"),
+    ("Chronic Otitis Media – Mucosal", "com-mucosal", "Chronic otitis media: mucosal", "Ear"),
+    ("Chronic Otitis Media – Squamous", "com-squamous", "Chronic otitis media: squamous", "Ear"),
+    ("Cerumen and Keratosis Obturans", "cerumen", "Cerumen and keratosis obturans", "Ear"),
+    ("Serous Otitis Media (SOM)", "som", "Serous otitis media", "Ear"),
     ("Sudden Hearing Loss", "sudden-hearing-loss", "Sudden hearing loss, NOT and hum test", "Hearing"),
     ("Chronic Unilateral Hearing Loss", "unilateral-hearing-loss", "Chronic unilateral hearing loss", "Hearing"),
     ("Chronic Bilateral Hearing Loss", "bilateral-hearing-loss", "Chronic bilateral hearing loss", "Hearing"),
     ("MIDAS Vertigo Spectrum", "vertigo", "Vertigo (MVSP)", "Vertigo"),
-    ("Pediatric Mouth Breathing", "paediatric-airway", "Paediatric mouth breathing, SDB and adenotonsillar disease", "Children's airway"),
+    ("Paediatric Mouth Breathing", "paediatric-airway", "Paediatric mouth breathing, SDB and adenotonsillar disease", "Children's airway"),
     ("MIDAS Classification and Indications for Tonsil Surgery", "tonsil", "Tonsil surgery: classification and indications", "Children's airway"),
     ("MIDAS Classification and Surgical Protocol for Adenoidectomy", "adenoidectomy", "Adenoidectomy: classification and technique", "Children's airway"),
-    ("MIDAS Nasal Obstruction Protocol", "nasal-obstruction", "Nasal obstruction", "Nose and sinus"),
-    ("MIDAS Allergic Rhinitis Protocol", "allergic-rhinitis", "Allergic rhinitis", "Nose and sinus"),
-    ("MIDAS Rhinosinusitis Protocol", "rhinosinusitis", "Rhinosinusitis", "Nose and sinus"),
-    ("MIDAS Adult OSA Protocol", "adult-osa", "Adult obstructive sleep apnoea", "Sleep"),
-    ("Treatment Protocol – Earlobe Tear", "earlobe-tear", "Earlobe tear", "Other"),
-    ("MIDAS PRESERVE", "philosophy", "Surgical philosophy", "Other"),
+    ("Nasal Obstruction Protocol", "nasal-obstruction", "Nasal obstruction", "Nose and sinus"),
+    ("Allergic Rhinitis Protocol", "allergic-rhinitis", "Allergic rhinitis", "Nose and sinus"),
+    ("Rhinosinusitis Protocol", "rhinosinusitis", "Rhinosinusitis", "Nose and sinus"),
+    ("Adult OSA Protocol", "adult-osa", "Adult obstructive sleep apnoea", "Sleep"),
+    ("Epistaxis Protocol", "epistaxis", "Epistaxis", "Nose and sinus"),
+    ("Facial Nerve Palsy Protocol", "facial-nerve", "Facial nerve palsy", "Face and neck"),
+    ("Chronic Sore Throat and Laryngopharyngeal Reflux", "sore-throat-lpr", "Chronic sore throat and LPR", "Throat and voice"),
+    ("Hoarseness and Voice Protocol", "voice", "Hoarseness and voice", "Throat and voice"),
+    ("Tinnitus Protocol", "tinnitus", "Tinnitus", "Hearing"),
+    ("Neck Lump and Thyroid Nodule Protocol", "neck-lump", "Neck lump and thyroid nodule", "Face and neck"),
+    ("Nasal Bone Fracture Protocol", "nasal-bone-fracture", "Nasal bone fracture", "Nose and sinus"),
+    ("Earlobe Tear Protocol", "earlobe-tear", "Earlobe tear", "Other"),
+    ("MIDAS MERA", "philosophy", "Surgical philosophy", "Other"),
 ]
-GROUPS = ["Ear", "Hearing", "Vertigo", "Children's airway", "Nose and sinus", "Sleep", "Other"]
+GROUPS = ["Ear", "Hearing", "Vertigo", "Children's airway", "Nose and sinus", "Throat and voice", "Face and neck", "Sleep", "Other"]
 
 doc = json.loads(SRC.read_text(encoding="utf-8"))
 tab = doc["tabs"][0]["documentTab"]
@@ -98,6 +105,9 @@ for e in body:
                     current = slug
                     sections[slug] = []
                     break
+            else:  # a protocol not yet published on the site: keep it off every page
+                current = "_unpublished"
+                sections[current] = []
     (sections[current] if current else intro).append(e)
 
 missing = [s for _, s, _, _ in PROTOCOLS if s not in sections]

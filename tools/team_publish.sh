@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Rebuilds the encrypted MIDAS ENT team protocol pages in team/.
+# Optional: TEAM_TOOLS_DIR=<folder outside the repo with readable clinic tool pages> adds them, encrypted.
 # Usage: TEAM_PASSWORD='...' tools/team_publish.sh <doc.json> <scratch_dir>
 #   <doc.json>    Google Docs API read of the MIDAS ENT Protocol (the "content" object)
 #   <scratch_dir> a folder OUTSIDE the repo for the readable pages (never commit them)

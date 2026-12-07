@@ -340,7 +340,20 @@ for start, slug, short, group in PROTOCOLS:
     (OUT / f"{slug}.html").write_text(page, encoding="utf-8")
     meta.append((slug, short, group, " ".join(t for _, t in toc)))
 
-groups_html = ""
+# Clinic tools: readable pages kept outside the repo (TEAM_TOOLS_DIR), encrypted with the protocols
+import os, shutil
+tools_html = ""
+tools_dir = os.environ.get("TEAM_TOOLS_DIR")
+if tools_dir:
+    for tp in sorted(Path(tools_dir).glob("*.html")):
+        shutil.copy(tp, OUT / tp.name)
+        tt = re.search(r"<title>(.*?) \|", tp.read_text(encoding="utf-8"))
+        tname = tt.group(1) if tt else tp.stem
+        tools_html += f'<li data-k="{html.escape((tname + " tool clinic").lower())}"><a href="{tp.name}">{html.escape(tname)}</a></li>'
+    if tools_html:
+        tools_html = f'<section class="grp"><h2>Clinic tools</h2><ul>{tools_html}</ul></section>'
+
+groups_html = tools_html
 for g in GROUPS:
     items = [m for m in meta if m[2] == g]
     if not items:
